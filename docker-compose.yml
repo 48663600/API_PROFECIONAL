@@ -1,0 +1,23 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: productos_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nest
+      POSTGRES_PASSWORD: nest
+      POSTGRES_DB: products
+    ports:
+      - "5432:5432"
+    volumes:
+      - productos_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nest -d products"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  productos_db_data:
